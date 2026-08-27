@@ -2,1157 +2,1175 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-  <title>Saline Sense | 3D IoT Healthcare Platform</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fire Fighter Robot - Ultimate Sci-Fi Dashboard</title>
   
-  <!-- External Fonts & Syntax Highlighting -->
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
-  
-  <!-- Three.js CDN for 3D Engine -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <meta name="description" content="Fire Fighter Robot Dashboard created by Gourab Saha and Team.">
+  <meta name="keywords" content="Gourab Saha, Fire Fighter Robot, Gourab Saha Project, Fire Fighting Robot">
+  <meta name="author" content="Gourab Saha">
 
   <style>
-    :root {
-      --bg-dark: #03060d;
-      --primary: #38bdf8;
-      --primary-glow: rgba(56, 189, 248, 0.4);
-      --accent: #818cf8;
-      --danger: #f87171;
-      --success: #34d399;
-      --glass-bg: rgba(12, 19, 36, 0.72);
-      --glass-border: rgba(255, 255, 255, 0.08);
-      --glass-hover-border: rgba(56, 189, 248, 0.35);
-      --text-main: #f8fafc;
-      --text-muted: #94a3b8;
-    }
-
     * {
+      box-sizing: border-box;
       margin: 0;
       padding: 0;
-      box-sizing: border-box;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      -webkit-tap-highlight-color: transparent;
-      scroll-behavior: smooth;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     }
-
-    html, body {
-      width: 100%;
+    
+    body {
+      background: #060911;
+      color: #e2e8f0;
+      display: flex;
       min-height: 100vh;
-      background: var(--bg-dark);
-      color: var(--text-main);
       overflow-x: hidden;
-      touch-action: manipulation;
+      position: relative;
+      animation: fadeInBody 1.2s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
-    /* Fixed WebGL Background Canvas */
-    #webgl-canvas {
+    @keyframes fadeInBody {
+      from { opacity: 0; transform: scale(0.98); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    /* Canvas Background for Starfield & Comet */
+    #space-canvas {
       position: fixed;
       top: 0;
       left: 0;
       width: 100vw;
       height: 100vh;
-      z-index: 0;
       pointer-events: none;
+      z-index: 1;
     }
 
-    /* Navbar */
-    .navbar {
+    /* 3D Sci-Fi Energy Grid Floor */
+    .energy-grid {
       position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      z-index: 100;
-      background: rgba(3, 6, 13, 0.85);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      border-bottom: 1px solid var(--glass-border);
+      bottom: -30%;
+      left: -50%;
+      width: 200vw;
+      height: 100vh;
+      background-image: 
+        linear-gradient(to right, rgba(56, 189, 248, 0.12) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(56, 189, 248, 0.12) 1px, transparent 1px);
+      background-size: 45px 45px;
+      transform: perspective(500px) rotateX(75deg);
+      pointer-events: none;
+      z-index: 2;
+      animation: gridPulse 6s linear infinite;
+    }
+
+    @keyframes gridPulse {
+      0% { background-position: 0 0; opacity: 0.3; }
+      50% { opacity: 0.7; }
+      100% { background-position: 0 45px; opacity: 0.3; }
+    }
+
+    /* Atom/Electron Cloud Enhanced Animation */
+    .atom-bg {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 3;
       display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .orbit {
+      position: absolute;
+      width: 300px;
+      height: 300px;
+      border: 1.5px dashed rgba(56, 189, 248, 0.6);
+      border-radius: 50%;
+      animation: rotateOrbit 10s linear infinite;
+    }
+
+    .orbit:nth-child(2) {
+      width: 440px;
+      height: 440px;
+      border-color: rgba(239, 68, 68, 0.6);
+      animation: rotateOrbitRev 14s linear infinite;
+    }
+
+    .orbit:nth-child(3) {
+      width: 580px;
+      height: 580px;
+      border-color: rgba(74, 222, 128, 0.5);
+      animation: rotateOrbit 18s linear infinite;
+    }
+
+    .electron {
+      position: absolute;
+      top: -6px; left: calc(50% - 6px);
+      width: 12px; height: 12px;
+      background: #38bdf8;
+      border-radius: 50%;
+      box-shadow: 0 0 15px #38bdf8;
+    }
+
+    .orbit:nth-child(2) .electron {
+      background: #ef4444;
+      box-shadow: 0 0 15px #ef4444;
+      top: auto; bottom: -6px;
+    }
+
+    .orbit:nth-child(3) .electron {
+      background: #4ade80;
+      box-shadow: 0 0 15px #4ade80;
+      top: calc(50% - 6px); right: -6px; left: auto;
+    }
+
+    .nucleus {
+      position: absolute;
+      width: 60px; height: 60px;
+      background: radial-gradient(circle, #38bdf8 0%, #ef4444 100%);
+      border-radius: 50%;
+      box-shadow: 0 0 35px rgba(56, 189, 248, 0.8);
+      cursor: pointer;
+      pointer-events: auto;
+      transition: transform 0.3s ease;
+      animation: nucleusGlow 2.5s ease-in-out infinite;
+    }
+
+    @keyframes nucleusGlow {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 20px rgba(56, 189, 248, 0.5); }
+      50% { transform: scale(1.15); box-shadow: 0 0 50px rgba(239, 68, 68, 0.9); }
+    }
+
+    .nucleus:hover {
+      transform: scale(1.3) rotate(20deg);
+    }
+
+    @keyframes rotateOrbit {
+      0% { transform: rotateX(65deg) rotate(0deg); }
+      100% { transform: rotateX(65deg) rotate(360deg); }
+    }
+
+    @keyframes rotateOrbitRev {
+      0% { transform: rotateX(50deg) rotate(360deg); }
+      100% { transform: rotateX(50deg) rotate(0deg); }
+    }
+
+    /* Click Particle Explosion FX */
+    .click-particle {
+      position: fixed;
+      width: 8px;
+      height: 8px;
+      background: #38bdf8;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9999;
+      animation: explodeParticle 0.7s cubic-bezier(0.1, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes explodeParticle {
+      0% { opacity: 1; transform: translate(0, 0) scale(1); }
+      100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(0.2); }
+    }
+
+    /* Sidebar Styling */
+    .sidebar {
+      width: 260px;
+      background: rgba(11, 15, 25, 0.95);
+      border-right: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 24px 16px;
+      display: flex;
+      flex-direction: column;
       justify-content: space-between;
-      align-items: center;
-      padding: 0.85rem 1.5rem;
+      z-index: 10;
+      animation: slideInSidebar 0.8s cubic-bezier(0.1, 1, 0.3, 1);
     }
 
-    .nav-brand {
+    @keyframes slideInSidebar {
+      from { transform: translateX(-150px); opacity: 0; }
+      to { transform: translateX(0); opacity: 1; }
+    }
+
+    .brand {
+      font-size: 20px;
+      font-weight: 800;
+      color: #ef4444;
       display: flex;
       align-items: center;
-      gap: 0.5rem;
-      font-weight: 800;
-      font-size: 1.05rem;
-      color: var(--text-main);
-      text-decoration: none;
+      gap: 10px;
+      cursor: pointer;
+      animation: brandNeonPulse 3s infinite alternate;
     }
 
-    .nav-brand span {
-      color: var(--primary);
+    @keyframes brandNeonPulse {
+      0% { text-shadow: 0 0 5px rgba(239, 68, 68, 0.4); }
+      100% { text-shadow: 0 0 22px rgba(239, 68, 68, 0.9), 0 0 35px rgba(56, 189, 248, 0.6); }
     }
 
     .nav-links {
-      display: none;
-      gap: 1.5rem;
+      margin-top: 30px;
       list-style: none;
     }
 
-    .nav-links a {
-      color: var(--text-muted);
-      text-decoration: none;
-      font-size: 0.85rem;
-      font-weight: 600;
-      transition: color 0.2s ease;
-    }
-
-    .nav-links a:hover {
-      color: var(--primary);
-    }
-
-    .nav-badge {
+    .nav-links li {
+      padding: 12px 14px;
+      color: #9ca3af;
+      cursor: pointer;
+      border-radius: 10px;
+      margin-bottom: 8px;
+      font-weight: 500;
       display: flex;
       align-items: center;
-      gap: 0.4rem;
-      font-size: 0.72rem;
-      font-weight: 700;
-      color: var(--success);
-      background: rgba(52, 211, 153, 0.1);
-      border: 1px solid rgba(52, 211, 153, 0.3);
-      padding: 0.3rem 0.7rem;
-      border-radius: 50px;
-    }
-
-    .nav-dot {
-      width: 6px;
-      height: 6px;
-      background: var(--success);
-      border-radius: 50%;
-      box-shadow: 0 0 8px var(--success);
-      animation: pulse 2s infinite;
-    }
-
-    /* Container */
-    .app-container {
+      gap: 10px;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
       position: relative;
-      z-index: 1;
-      width: 100%;
-      max-width: 1000px;
-      margin: 0 auto;
-      padding: 1.5rem 1rem;
-      padding-top: calc(5rem + env(safe-area-inset-top));
-      padding-bottom: calc(2rem + env(safe-area-inset-bottom));
+      overflow: hidden;
     }
 
-    /* Glass Panels */
-    .glass-panel {
-      background: var(--glass-bg);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      border: 1px solid var(--glass-border);
-      border-radius: 20px;
-      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.1);
-      margin-bottom: 1.25rem;
-      transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.3s ease, box-shadow 0.3s ease;
-      transform-style: preserve-3d;
-      will-change: transform;
+    .nav-links li::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 0; height: 100%; width: 3px;
+      background: #38bdf8;
+      transform: scaleY(0);
+      transition: transform 0.25s ease;
     }
 
-    .glass-panel:hover {
-      border-color: var(--glass-hover-border);
-      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.6), 0 0 25px var(--primary-glow);
+    .nav-links li.active::before, .nav-links li:hover::before {
+      transform: scaleY(1);
     }
 
-    .panel-inner {
-      padding: 1.5rem;
-      transform: translateZ(10px);
+    .nav-links li.active, .nav-links li:hover {
+      background: rgba(56, 189, 248, 0.18);
+      color: #38bdf8;
+      transform: translateX(8px);
+      box-shadow: 0 4px 20px rgba(56, 189, 248, 0.2);
     }
 
-    /* Hero */
-    .hero-panel {
-      text-align: center;
-      padding: 2.25rem 1.25rem 1.75rem 1.25rem;
+    .main-content {
+      flex: 1;
+      padding: 32px;
+      overflow-y: auto;
+      z-index: 10;
+      animation: fadeInMain 1s ease-out;
     }
 
-    .status-pill {
-      display: inline-flex;
+    @keyframes fadeInMain {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .header {
+      display: flex;
+      justify-content: flex-end;
       align-items: center;
-      gap: 0.5rem;
-      padding: 0.35rem 0.9rem;
-      background: rgba(56, 189, 248, 0.1);
-      border: 1px solid rgba(56, 189, 248, 0.3);
-      border-radius: 50px;
-      font-size: 0.72rem;
-      font-weight: 700;
-      color: var(--primary);
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      margin-bottom: 1rem;
+      margin-bottom: 28px;
+      gap: 15px;
     }
 
-    .pulse-dot {
-      width: 8px;
-      height: 8px;
-      background: var(--primary);
-      border-radius: 50%;
-      box-shadow: 0 0 10px var(--primary);
-      animation: pulse 2s infinite;
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
     }
 
-    @keyframes pulse {
-      0% { opacity: 0.4; transform: scale(0.9); }
-      50% { opacity: 1; transform: scale(1.2); }
-      100% { opacity: 0.4; transform: scale(0.9); }
+    .lang-btn {
+      background: rgba(30, 41, 59, 0.9);
+      border: 1px solid rgba(56, 189, 248, 0.5);
+      color: #38bdf8;
+      padding: 8px 16px;
+      border-radius: 20px;
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 13px;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      animation: floatBtn 4s ease-in-out infinite;
     }
 
-    h1 {
-      font-size: 2.3rem;
-      font-weight: 800;
-      line-height: 1.15;
-      letter-spacing: -0.03em;
-      background: linear-gradient(135deg, #ffffff 30%, #94a3b8 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      margin-bottom: 0.75rem;
+    @keyframes floatBtn {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-5px); }
     }
 
-    .hero-subtitle {
-      color: var(--text-muted);
-      font-size: 0.95rem;
-      max-width: 600px;
-      margin: 0 auto 1.75rem auto;
-      line-height: 1.5;
+    .lang-btn:hover {
+      background: #38bdf8;
+      color: #0f172a;
+      box-shadow: 0 0 25px rgba(56, 189, 248, 0.8);
+      transform: scale(1.1) rotate(2deg);
     }
 
-    /* Creators Grid */
-    .creators-grid {
+    .status-badge {
+      background: rgba(34, 197, 94, 0.15);
+      color: #4ade80;
+      border: 1px solid rgba(34, 197, 94, 0.5);
+      padding: 7px 16px;
+      border-radius: 20px;
+      font-weight: bold;
+      font-size: 13px;
+      cursor: pointer;
+      animation: badgeGlow 2s infinite alternate;
+      transition: transform 0.3s;
+    }
+
+    .status-badge:hover {
+      transform: scale(1.1) rotate(-2deg);
+    }
+
+    @keyframes badgeGlow {
+      0% { box-shadow: 0 0 5px rgba(74, 222, 128, 0.3); }
+      100% { box-shadow: 0 0 22px rgba(74, 222, 128, 0.9); }
+    }
+
+    .grid-container {
       display: grid;
-      grid-template-columns: 1fr;
-      gap: 1rem;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin-bottom: 28px;
+    }
+
+    /* 3D Tilt Card Component with Border Gradient animation */
+    .card {
+      background: rgba(15, 23, 42, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 22px;
+      border-radius: 14px;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      transform-style: preserve-3d;
+      transition: transform 0.2s ease, border-color 0.3s, box-shadow 0.3s;
+      animation: cardPopUp 0.6s ease backwards;
+    }
+
+    .card:nth-child(1) { animation-delay: 0.1s; }
+    .card:nth-child(2) { animation-delay: 0.2s; }
+    .card:nth-child(3) { animation-delay: 0.3s; }
+
+    @keyframes cardPopUp {
+      from { opacity: 0; transform: translateY(30px) scale(0.92); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      top: -2px; left: -2px; right: -2px; bottom: -2px;
+      background: linear-gradient(45deg, #38bdf8, #ef4444, #4ade80, #38bdf8);
+      background-size: 400%;
+      z-index: -1;
+      border-radius: 15px;
+      opacity: 0;
+      transition: opacity 0.4s;
+      animation: borderRotate 8s linear infinite;
+    }
+
+    @keyframes borderRotate {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .card:hover::before {
+      opacity: 0.85;
+    }
+
+    .card:hover {
+      box-shadow: 0 25px 40px rgba(0, 0, 0, 0.8), 0 0 30px rgba(56, 189, 248, 0.4);
+    }
+
+    .card h3 {
+      font-size: 13px;
+      color: #94a3b8;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .card .value {
+      font-size: 26px;
+      font-weight: bold;
+      color: #f8fafc;
+    }
+
+    .card:hover .value {
+      color: #38bdf8;
+      animation: textBounce 0.4s ease;
+    }
+
+    @keyframes textBounce {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+    }
+
+    .dashboard-layout {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      margin-bottom: 28px;
+    }
+
+    .specs-corner-card {
+      background: rgba(15, 23, 42, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 20px;
+      border-radius: 14px;
+      width: 100%;
+      max-width: 420px;
+      cursor: pointer;
+      transition: all 0.35s ease;
+      animation: cardPopUp 0.6s ease 0.4s backwards;
+    }
+
+    .specs-corner-card:hover {
+      border-color: rgba(56, 189, 248, 0.9);
+      transform: translateY(-8px);
+      box-shadow: 0 20px 35px rgba(0,0,0,0.8), 0 0 25px rgba(56, 189, 248, 0.3);
+    }
+
+    ul.tech-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    ul.tech-list li {
+      background: rgba(30, 41, 59, 0.85);
+      padding: 10px 14px;
+      border-radius: 8px;
+      border-left: 3px solid #38bdf8;
+      font-size: 13px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    ul.tech-list li:hover {
+      background: rgba(56, 189, 248, 0.4);
+      transform: translateX(12px) scale(1.02);
+      border-left-color: #ef4444;
+      box-shadow: 0 0 20px rgba(56, 189, 248, 0.5);
+      padding-left: 18px;
+    }
+
+    .game-section-card {
+      background: rgba(15, 23, 42, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 20px;
+      border-radius: 14px;
+      width: 100%;
+      max-width: 420px;
+      margin-top: 20px;
+      text-align: center;
+      transition: all 0.35s ease;
+      animation: cardPopUp 0.6s ease 0.5s backwards;
+    }
+
+    .game-section-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 35px rgba(0,0,0,0.8);
+      border-color: rgba(239, 68, 68, 0.8);
+    }
+
+    .game-board {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .game-cell {
+      background: rgba(30, 41, 59, 0.9);
+      height: 65px;
+      border-radius: 8px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 26px;
+      font-weight: bold;
+      color: #38bdf8;
+      cursor: pointer;
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      transition: all 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    .game-cell:hover {
+      background: rgba(56, 189, 248, 0.5);
+      transform: scale(1.12) rotate(4deg);
+      border-color: #38bdf8;
+      box-shadow: 0 0 20px rgba(56, 189, 248, 0.8);
+    }
+
+    .game-status {
+      font-size: 13px;
+      color: #94a3b8;
+      margin-top: 10px;
+      animation: statusPulse 1.5s infinite alternate;
+    }
+
+    @keyframes statusPulse {
+      from { opacity: 0.6; }
+      to { opacity: 1; }
+    }
+
+    .reset-game-btn {
+      margin-top: 12px;
+      background: rgba(239, 68, 68, 0.2);
+      border: 1px solid #ef4444;
+      color: #ef4444;
+      padding: 6px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 12px;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .reset-game-btn:hover {
+      background: #ef4444;
+      color: #fff;
+      box-shadow: 0 0 25px rgba(239, 68, 68, 0.9);
+      transform: scale(1.12) translateY(-2px);
+    }
+
+    /* Modal Overlay with Fluid Zoom Animation */
+    .modal-overlay {
+      display: none !important;
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0, 0, 0, 0.85);
+      backdrop-filter: blur(8px);
+      z-index: 1000;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      animation: fadeInOverlay 0.3s ease;
+    }
+
+    @keyframes fadeInOverlay {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .modal-content {
+      background: #0f172a;
+      border: 1.5px solid #ef4444;
+      padding: 28px;
+      border-radius: 14px;
+      width: 100%;
+      max-width: 550px;
+      text-align: center;
+      position: relative;
+      box-shadow: 0 25px 50px rgba(0,0,0,0.9), 0 0 40px rgba(239, 68, 68, 0.6);
+      animation: zoomInModal 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    @keyframes zoomInModal {
+      from { transform: scale(0.6) translateY(20px); opacity: 0; }
+      to { transform: scale(1) translateY(0); opacity: 1; }
+    }
+
+    .modal-content h1 {
+      font-size: 22px;
+      font-weight: 800;
+      color: #ef4444;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid rgba(239, 68, 68, 0.3);
+      padding-bottom: 8px;
+    }
+
+    .team-member {
+      font-size: 18px;
+      margin: 10px 0;
+      color: #f8fafc;
+      font-weight: 600;
+      transition: all 0.3s;
+    }
+
+    .team-member:hover {
+      transform: scale(1.08) translateX(5px);
+      color: #38bdf8;
+    }
+
+    .team-member span {
+      color: #38bdf8;
+    }
+
+    .modal-body-text {
+      font-size: 14px;
+      color: #cbd5e1;
+      line-height: 1.6;
       text-align: left;
     }
 
-    .creator-card {
-      background: rgba(2, 6, 23, 0.55);
-      border: 1px solid rgba(255, 255, 255, 0.05);
-      border-radius: 14px;
-      padding: 1.1rem;
-    }
-
-    .creator-card h3 {
-      font-size: 0.8rem;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--primary);
-      margin-bottom: 0.4rem;
-    }
-
-    .creator-card p {
-      font-size: 0.88rem;
-      color: var(--text-main);
-      line-height: 1.45;
-    }
-
-    .creator-card .meta {
-      color: var(--text-muted);
-      font-size: 0.8rem;
-      margin-top: 0.2rem;
-    }
-
-    /* Section Titles */
-    .section-title {
-      font-size: 1.15rem;
-      font-weight: 700;
-      color: var(--text-main);
-      margin-bottom: 1rem;
-      display: flex;
-      align-items: center;
-      gap: 0.6rem;
-    }
-
-    .section-title i {
-      color: var(--primary);
-      font-style: normal;
-    }
-
-    /* Simulation Container */
-    #sim-container {
-      width: 100%;
-      height: 380px;
-      background: rgba(2, 6, 23, 0.9);
-      border-radius: 14px;
-      border: 1px solid rgba(56, 189, 248, 0.4);
-      position: relative;
-      overflow: hidden;
-      margin-bottom: 1rem;
-      box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.9);
-    }
-
-    .sim-controls {
-      display: flex;
-      flex-direction: column;
-      gap: 0.75rem;
-      background: rgba(2, 6, 23, 0.45);
-      padding: 1rem;
-      border-radius: 14px;
-      border: 1px solid rgba(255, 255, 255, 0.05);
-    }
-
-    .slider-group {
-      display: flex;
-      flex-direction: column;
-      gap: 0.35rem;
-    }
-
-    .slider-group label {
-      font-size: 0.82rem;
-      color: var(--text-muted);
-      display: flex;
-      justify-content: space-between;
-    }
-
-    .slider-group input[type="range"] {
-      width: 100%;
-      accent-color: var(--primary);
-      cursor: pointer;
-    }
-
-    .sim-status-badge {
-      display: inline-block;
-      padding: 0.4rem 0.8rem;
-      border-radius: 8px;
-      font-size: 0.8rem;
-      font-weight: 700;
-      text-align: center;
-      letter-spacing: 0.05em;
-    }
-
-    .status-normal { background: rgba(52, 211, 153, 0.15); color: var(--success); border: 1px solid rgba(52, 211, 153, 0.3); }
-    .status-alert { background: rgba(248, 113, 113, 0.15); color: var(--danger); border: 1px solid rgba(248, 113, 113, 0.3); animation: pulse 1s infinite; }
-
-    /* Problem -> Solution Dual Cards */
-    .ps-container {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 1rem;
-    }
-
-    .ps-box {
-      padding: 1.25rem;
-      border-radius: 16px;
-    }
-
-    .ps-problem {
-      background: rgba(239, 68, 68, 0.08);
-      border: 1px solid rgba(239, 68, 68, 0.2);
-    }
-
-    .ps-problem h4 { color: var(--danger); font-size: 0.95rem; margin-bottom: 0.4rem; }
-
-    .ps-solution {
-      background: rgba(52, 211, 153, 0.08);
-      border: 1px solid rgba(52, 211, 153, 0.2);
-    }
-
-    .ps-solution h4 { color: var(--success); font-size: 0.95rem; margin-bottom: 0.4rem; }
-
-    .ps-box p { font-size: 0.88rem; color: #cbd5e1; line-height: 1.55; }
-
-    /* Process Flow */
-    .process-pipeline {
-      display: flex;
-      flex-direction: column;
-      gap: 0.75rem;
-    }
-
-    .pipeline-node {
-      display: flex;
-      align-items: center;
-      gap: 0.85rem;
-      background: rgba(2, 6, 23, 0.45);
-      border: 1px solid rgba(255, 255, 255, 0.05);
-      padding: 0.85rem 1rem;
-      border-radius: 14px;
-    }
-
-    .pipeline-node div {
-      font-size: 0.86rem;
-      line-height: 1.4;
-    }
-
-    .node-num {
-      width: 32px;
-      height: 32px;
-      border-radius: 8px;
-      background: linear-gradient(135deg, rgba(56, 189, 248, 0.2), rgba(129, 140, 248, 0.2));
-      border: 1px solid rgba(56, 189, 248, 0.3);
-      color: var(--primary);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 700;
-      font-size: 0.82rem;
-      flex-shrink: 0;
-    }
-
-    /* Components Grid */
-    .comp-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 0.75rem;
-    }
-
-    .comp-card {
-      background: rgba(2, 6, 23, 0.55);
-      border: 1px solid rgba(255, 255, 255, 0.05);
-      padding: 0.85rem;
-      border-radius: 12px;
-      font-size: 0.82rem;
-      font-weight: 600;
-      color: #e2e8f0;
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-    }
-
-    /* Wiring Diagrams */
-    .wiring-layout {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 1rem;
-    }
-
-    .wiring-box {
-      background: rgba(2, 6, 23, 0.45);
-      border: 1px solid rgba(255, 255, 255, 0.06);
-      border-radius: 14px;
-      padding: 1rem;
-    }
-
-    .wiring-box h4 {
-      font-size: 0.88rem;
-      color: #f1f5f9;
-      margin-bottom: 0.75rem;
-      padding-bottom: 0.4rem;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-    }
-
-    .pin-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.8rem;
-    }
-
-    .pin-table th { text-align: left; color: var(--text-muted); padding-bottom: 0.4rem; }
-    .pin-table td { padding: 0.4rem 0; border-top: 1px solid rgba(255, 255, 255, 0.04); }
-
-    .badge-pin {
-      padding: 0.15rem 0.5rem;
-      background: rgba(56, 189, 248, 0.12);
-      border: 1px solid rgba(56, 189, 248, 0.25);
-      color: var(--primary);
-      border-radius: 6px;
-      font-family: 'Fira Code', monospace;
-      font-size: 0.72rem;
-    }
-
-    /* Sleek Lists */
-    .sleek-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 0.65rem;
-    }
-
-    .sleek-list li {
-      position: relative;
-      padding-left: 1.5rem;
-      font-size: 0.88rem;
-      color: #cbd5e1;
-      line-height: 1.45;
-    }
-
-    .sleek-list li::before {
-      content: "";
+    .close-btn {
       position: absolute;
-      left: 0.2rem;
-      top: 0.5rem;
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--primary);
-      box-shadow: 0 0 8px var(--primary);
-    }
-
-    /* Code Block */
-    .code-wrapper {
-      position: relative;
-      border-radius: 14px;
-      overflow: hidden;
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      background: rgba(5, 8, 17, 0.95);
-    }
-
-    .code-top-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 0.75rem 1rem;
-      background: rgba(255, 255, 255, 0.03);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-    }
-
-    .code-filename {
-      font-family: 'Fira Code', monospace;
-      font-size: 0.78rem;
+      top: 12px;
+      right: 18px;
+      font-size: 24px;
       color: #94a3b8;
-    }
-
-    .btn-copy {
-      background: rgba(56, 189, 248, 0.15);
-      border: 1px solid rgba(56, 189, 248, 0.3);
-      color: var(--primary);
-      padding: 0.35rem 0.75rem;
-      border-radius: 6px;
-      font-size: 0.72rem;
-      font-weight: 600;
       cursor: pointer;
+      transition: all 0.3s ease;
     }
 
-    pre[class*="language-"] {
-      margin: 0 !important;
-      padding: 1rem !important;
-      background: transparent !important;
-      max-height: 360px;
-      overflow-x: auto;
-      -webkit-overflow-scrolling: touch;
-    }
-
-    code[class*="language-"] {
-      font-family: 'Fira Code', monospace !important;
-      font-size: 0.78rem !important;
-      line-height: 1.45 !important;
-    }
-
-    /* Contact */
-    .contact-panel {
-      text-align: center;
-      padding: 2rem 1rem;
-    }
-
-    .contact-btn {
-      display: inline-block;
-      margin-top: 1rem;
-      padding: 0.7rem 1.5rem;
-      background: linear-gradient(135deg, #0284c7, #6366f1);
-      border-radius: 50px;
-      color: #ffffff;
-      font-size: 0.88rem;
-      font-weight: 600;
-      text-decoration: none;
-      box-shadow: 0 8px 20px rgba(2, 132, 199, 0.4);
+    .close-btn:hover {
+      color: #ef4444;
+      transform: rotate(90deg) scale(1.25);
     }
 
     footer {
+      margin-top: 40px;
       text-align: center;
-      color: var(--text-muted);
-      font-size: 0.78rem;
-      padding: 1.5rem 0 0.5rem 0;
+      color: #94a3b8;
+      font-size: 13px;
+      animation: fadeInMain 1.2s ease-out;
     }
 
-    /* Desktop Adjustments */
-    @media (min-width: 768px) {
-      .nav-links { display: flex; }
-      .app-container { padding: 2.5rem 1.25rem; padding-top: calc(5.5rem + env(safe-area-inset-top)); }
-      .glass-panel { border-radius: 24px; margin-bottom: 2rem; }
-      .panel-inner { padding: 2.25rem; }
-      .hero-panel { padding: 3.5rem 2rem 2.5rem 2rem; }
-      h1 { font-size: 3.2rem; }
-      .hero-subtitle { font-size: 1.1rem; margin-bottom: 2.5rem; }
-      .creators-grid { grid-template-columns: repeat(2, 1fr); gap: 1.25rem; }
-      .creator-card { border-radius: 16px; padding: 1.25rem 1.5rem; }
-      .creator-card h3 { font-size: 0.85rem; }
-      .creator-card p { font-size: 0.92rem; }
-      .section-title { font-size: 1.3rem; margin-bottom: 1.25rem; }
-      .ps-container { grid-template-columns: repeat(2, 1fr); gap: 1.25rem; }
-      .ps-box { padding: 1.5rem; border-radius: 18px; }
-      .ps-box p { font-size: 0.92rem; }
-      .process-pipeline { gap: 0.85rem; }
-      .pipeline-node { padding: 1rem 1.25rem; border-radius: 16px; gap: 1rem; }
-      .pipeline-node div { font-size: 0.92rem; }
-      .node-num { width: 36px; height: 36px; font-size: 0.9rem; }
-      .comp-grid { grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 1rem; }
-      .comp-card { padding: 1rem; border-radius: 14px; font-size: 0.9rem; }
-      .wiring-layout { grid-template-columns: repeat(2, 1fr); gap: 1.25rem; }
-      .wiring-box { padding: 1.25rem; border-radius: 16px; }
-      .wiring-box h4 { font-size: 0.95rem; }
-      .pin-table { font-size: 0.85rem; }
-      .badge-pin { font-size: 0.78rem; }
-      .sleek-list li { font-size: 0.95rem; }
-      .code-filename { font-size: 0.85rem; }
-      .btn-copy { font-size: 0.78rem; padding: 0.45rem 0.9rem; }
-      pre[class*="language-"] { max-height: 480px; padding: 1.25rem !important; }
-      code[class*="language-"] { font-size: 0.85rem !important; }
-      .contact-panel { padding: 2.5rem 1.5rem; }
-      .contact-btn { font-size: 0.95rem; padding: 0.75rem 1.75rem; }
-      footer { font-size: 0.82rem; padding: 2rem 0; }
+    @media (max-width: 900px) {
+      .grid-container { grid-template-columns: repeat(2, 1fr); }
+      .dashboard-layout { align-items: center; }
+      .specs-corner-card, .game-section-card { max-width: 100%; }
+    }
+
+    @media (max-width: 650px) {
+      body { flex-direction: column; }
+      .sidebar {
+        width: 100%;
+        border-right: none;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        padding: 16px;
+      }
+      .nav-links {
+        display: flex;
+        overflow-x: auto;
+        gap: 10px;
+        margin-top: 12px;
+      }
+      .nav-links li {
+        white-space: nowrap;
+        margin-bottom: 0;
+        font-size: 13px;
+      }
+      .grid-container { grid-template-columns: 1fr; }
+      .main-content { padding: 20px 16px; }
+      .orbit { width: 220px; height: 220px; }
+      .orbit:nth-child(2) { width: 320px; height: 320px; }
+      .orbit:nth-child(3) { width: 420px; height: 420px; }
     }
   </style>
 </head>
 <body>
 
-  <!-- WebGL Background Canvas -->
-  <canvas id="webgl-canvas"></canvas>
+  <!-- Canvas for Starfield & Comet -->
+  <canvas id="space-canvas"></canvas>
 
-  <!-- Navbar -->
-  <nav class="navbar">
-    <a href="#" class="nav-brand">🧪 Saline<span>Sense</span></a>
-    <ul class="nav-links">
-      <li><a href="#simulation">Simulation</a></li>
-      <li><a href="#workflow">Workflow</a></li>
-      <li><a href="#hardware">Hardware</a></li>
-      <li><a href="#code">Code</a></li>
-    </ul>
-    <div class="nav-badge">
-      <span class="nav-dot"></span> System Live
-    </div>
-  </nav>
+  <!-- Energy Grid -->
+  <div class="energy-grid"></div>
 
-  <div class="app-container">
-    
-    <!-- Hero Header -->
-    <header class="glass-panel hero-panel" data-tilt>
-      <div class="panel-inner">
-        <div class="status-pill">
-          <span class="pulse-dot"></span> Smart IoT Healthcare
-        </div>
-        <h1>Saline Sense</h1>
-        <p class="hero-subtitle">Automated, continuous, and safer saline level monitoring for modern medical facilities.</p>
-
-        <div class="creators-grid">
-          <div class="creator-card">
-            <h3>👥 Creators</h3>
-            <p><strong>Nilava Mandal</strong> & <strong>Rehan Ansari</strong></p>
-            <p class="meta">Class VIII • Sargachi Ramakrishna Mission High School (H.S.), Murshidabad, WB</p>
-          </div>
-          <div class="creator-card">
-            <h3>👨‍🏫 Project Supervisor</h3>
-            <p><strong>Respected Jahar Kumar Saha Sir</strong></p>
-            <p class="meta">Department of Physics</p>
-          </div>
-        </div>
-      </div>
-    </header>
-
-    <!-- Interactive 3D Saline Simulation Section -->
-    <section id="simulation" class="glass-panel" data-tilt>
-      <div class="panel-inner">
-        <div class="section-title"><i>🧪</i> Live 3D Saline Bottle Simulation (Max Limit: 25 cm | Alert Zone: 10-25 cm)</div>
-        <div id="sim-container"></div>
-        <div class="sim-controls">
-          <div class="slider-group">
-            <label for="distanceRange">
-              <span>Sensor Distance Reading:</span>
-              <span id="distanceVal" style="color: var(--primary); font-family: 'Fira Code', monospace;">12.0 cm</span>
-            </label>
-            <input type="range" id="distanceRange" min="2" max="25" step="0.5" value="12">
-          </div>
-          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem;">
-            <span style="font-size: 0.82rem; color: var(--text-muted);">Alert Zone Range: 10cm to 25cm</span>
-            <div id="simStatusBadge" class="sim-status-badge status-alert">ALERT ZONE ACTIVE</div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Problem vs Solution -->
-    <section class="glass-panel" data-tilt>
-      <div class="panel-inner">
-        <div class="section-title"><i>⭐</i> Problem vs. Solution</div>
-        <div class="ps-container">
-          <div class="ps-box ps-problem">
-            <h4>❌ The Problem</h4>
-            <p>Manual checking of saline bottles requires constant nurse vigilance. Missed empty bottles pose severe health risks due to backflow or air embolisms.</p>
-          </div>
-          <div class="ps-box ps-solution">
-            <h4>✅ The Solution</h4>
-            <p>Saline Sense automates fluid tracking with high-accuracy ultrasonic distance measurements, broadcasting immediate alerts to nursing stations via Telegram.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Mission -->
-    <section class="glass-panel" data-tilt>
-      <div class="panel-inner">
-        <div class="section-title"><i>🎯</i> Mission & Objective</div>
-        <p style="color: #cbd5e1; font-size: 0.88rem; line-height: 1.6;">
-          In high-volume clinical settings, healthcare staff manage multiple patients simultaneously. Our system automates routine monitoring, eliminating manual error and giving nurses peace of mind with real-time digital status updates.
-        </p>
-      </div>
-    </section>
-
-    <!-- How It Works -->
-    <section class="glass-panel" data-tilt>
-      <div class="panel-inner">
-        <div class="section-title"><i>🔬</i> How It Works</div>
-        <p style="color: #cbd5e1; font-size: 0.88rem; line-height: 1.6;">
-          An HC-SR04 ultrasonic sensor situated above the bottle measures sound impulse reflections from the fluid surface. The onboard ESP32 processes distance trends. When fluid depth passes into the critical 10-25 cm alert range, visual warnings trigger on the I2C LCD screen, and an encrypted Telegram HTTP alert is dispatched over Wi-Fi.
-        </p>
-      </div>
-    </section>
-
-    <!-- Process Flow -->
-    <section id="workflow" class="glass-panel" data-tilt>
-      <div class="panel-inner">
-        <div class="section-title"><i>⚙️</i> Operational Workflow</div>
-        <div class="process-pipeline">
-          <div class="pipeline-node">
-            <div class="node-num">01</div>
-            <div><strong>Fluid Depletion:</strong> Saline drops into the 10-25 cm warning window.</div>
-          </div>
-          <div class="pipeline-node">
-            <div class="node-num">02</div>
-            <div><strong>Sensor Detection:</strong> Ultrasonic sensor reads distance shift.</div>
-          </div>
-          <div class="pipeline-node">
-            <div class="node-num">03</div>
-            <div><strong>ESP32 Processing:</strong> Microcontroller executes level threshold algorithm up to 25cm limit.</div>
-          </div>
-          <div class="pipeline-node">
-            <div class="node-num">04</div>
-            <div><strong>Local Alerting:</strong> 16×2 LCD renders immediate status shift.</div>
-          </div>
-          <div class="pipeline-node">
-            <div class="node-num">05</div>
-            <div><strong>Cloud Notification:</strong> Automated message dispatches to Telegram bot.</div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Hardware Components -->
-    <section id="hardware" class="glass-panel" data-tilt>
-      <div class="panel-inner">
-        <div class="section-title"><i>🔧</i> Hardware Components</div>
-        <div class="comp-grid">
-          <div class="comp-card">⚡ ESP32 Board</div>
-          <div class="comp-card">📡 Ultrasonic Sensor</div>
-          <div class="comp-card">📟 16×2 I2C LCD</div>
-          <div class="comp-card">🧪 Saline Container</div>
-          <div class="comp-card">🔌 Jumper Wires</div>
-          <div class="comp-card">🔋 Power Adapter</div>
-          <div class="comp-card">📶 Wi-Fi Module</div>
-          <div class="comp-card">💬 Telegram Bot API</div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Wiring Diagram -->
-    <section class="glass-panel" data-tilt>
-      <div class="panel-inner">
-        <div class="section-title"><i>🔌</i> Circuit Connections</div>
-        <div class="wiring-layout">
-          <div class="wiring-box">
-            <h4>HC-SR04 Ultrasonic Sensor</h4>
-            <table class="pin-table">
-              <thead><tr><th>Sensor Pin</th><th>ESP32 GPIO</th></tr></thead>
-              <tbody>
-                <tr><td>VCC</td><td><span class="badge-pin">5V / VIN</span></td></tr>
-                <tr><td>GND</td><td><span class="badge-pin">GND</span></td></tr>
-                <tr><td>TRIG</td><td><span class="badge-pin">GPIO 4</span></td></tr>
-                <tr><td>ECHO</td><td><span class="badge-pin">GPIO 14</span></td></tr>
-              </tbody>
-            </table>
-          </div>
-          <div class="wiring-box">
-            <h4>16x2 I2C LCD Display</h4>
-            <table class="pin-table">
-              <thead><tr><th>LCD Pin</th><th>ESP32 GPIO</th></tr></thead>
-              <tbody>
-                <tr><td>VCC</td><td><span class="badge-pin">5V / VIN</span></td></tr>
-                <tr><td>GND</td><td><span class="badge-pin">GND</span></td></tr>
-                <tr><td>SDA</td><td><span class="badge-pin">GPIO 2</span></td></tr>
-                <tr><td>SCL</td><td><span class="badge-pin">GPIO 15</span></td></tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Advantages -->
-    <section class="glass-panel" data-tilt>
-      <div class="panel-inner">
-        <div class="section-title"><i>💡</i> Key Advantages</div>
-        <ul class="sleek-list">
-          <li>Continuous real-time fluid depth telemetry up to 25 cm limit.</li>
-          <li>Early warning dispatching to stop dangerous back-drips.</li>
-          <li>Minimizes physical ward walk-through frequency for medical personnel.</li>
-          <li>Ultra-low execution cost and easily scalable architecture.</li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- Future Scope -->
-    <section class="glass-panel" data-tilt>
-      <div class="panel-inner">
-        <div class="section-title"><i>🚀</i> Future Scope</div>
-        <ul class="sleek-list">
-          <li>Native mobile apps with push notification support.</li>
-          <li>Centralized multi-bed nursing console dashboard.</li>
-          <li>Machine learning telemetry predicting exact time-to-empty.</li>
-          <li>Integration with hospital electronic health record systems.</li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- Source Code -->
-    <section id="code" class="glass-panel" data-tilt>
-      <div class="panel-inner">
-        <div class="section-title"><i>💻</i> Source Code (ESP32 C++)</div>
-        <div class="code-wrapper">
-          <div class="code-top-bar">
-            <span class="code-filename">Saline_Sense.ino</span>
-            <button class="btn-copy" onclick="copyCode()">Copy Code</button>
-          </div>
-          <pre><code class="language-cpp" id="code-block">#include &lt;WiFi.h&gt;
-#include &lt;HTTPClient.h&gt;
-#include &lt;Wire.h&gt;
-#include &lt;LiquidCrystal_I2C.h&gt;
-
-const char* WIFI_SSID = "SRKMHS";
-const char* WIFI_PASS = "Srkmhs1900@#";
-const char* BOT_TOKEN = "8603203909:AAF6l2a0C_xP2f5lrZ1KClGio2xQeb1liCE";
-const char* CHAT_ID = "8709939894";
-
-const int TRIG = 4;
-const int ECHO = 14;
-const int SDA_PIN = 2;
-const int SCL_PIN = 15;
-
-const float MAX_DISTANCE_LIMIT = 25.0; // Max limit 25 cm
-const float ALERT_MIN = 10.0;          // Alert zone starts at 10 cm
-const int DEBOUNCE = 3;
-
-int lowCount = 0;
-bool alertSent = false;
-
-LiquidCrystal_I2C lcd(0x27, 16, 2);
-
-void setup() {
-  Serial.begin(115200);
-  Wire.begin(SDA_PIN, SCL_PIN);
-
-  lcd.init();
-  lcd.backlight();
-  lcd.setCursor(0, 0);
-  lcd.print("Saline Sense");
-  lcd.setCursor(0, 1);
-  lcd.print("Max Limit: 25cm");
-
-  pinMode(TRIG, OUTPUT);
-  pinMode(ECHO, INPUT);
-
-  connectWiFi();
-  
-  lcd.clear();
-  lcd.setCursor(0, 0);
-  lcd.print("System Ready");
-  delay(1500);
-}
-
-void loop() {
-  float distance = getDistance();
-  
-  if (distance > 0) {
-    lcd.setCursor(0, 0);
-    lcd.print("Dist: ");
-    lcd.print(distance, 1);
-    lcd.print("cm/25 ");
-
-    if (distance >= ALERT_MIN && distance <= MAX_DISTANCE_LIMIT) {
-      lowCount++;
-      lcd.setCursor(0, 1);
-      lcd.print("Status: WARNING ");
-      
-      if (lowCount >= DEBOUNCE && !alertSent) {
-        alertSent = true;
-        lcd.setCursor(0, 1);
-        lcd.print("Sending Alert! ");
-        sendTelegram(distance);
-      }
-    } else {
-      lowCount = 0;
-      if (distance > MAX_DISTANCE_LIMIT) {
-        lcd.setCursor(0, 1);
-        lcd.print("Status: EMPTY!  ");
-      } else {
-        alertSent = false;
-        lcd.setCursor(0, 1);
-        lcd.print("Status: Normal  ");
-      }
-    }
-  }
-  delay(500);
-}
-
-float getDistance() {
-  digitalWrite(TRIG, LOW);
-  delayMicroseconds(2);
-  digitalWrite(TRIG, HIGH);
-  delayMicroseconds(10);
-  digitalWrite(TRIG, LOW);
-  
-  long duration = pulseIn(ECHO, HIGH, 30000);
-  if (duration == 0) return -1;
-  float cm = duration * 0.0343 / 2;
-  return (cm > 400 || cm < 2) ? -1 : cm;
-}
-
-void connectWiFi() {
-  WiFi.begin(WIFI_SSID, WIFI_PASS);
-  int tries = 0;
-  while (WiFi.status() != WL_CONNECTED && tries < 20) {
-    delay(500);
-    tries++;
-  }
-}
-
-bool sendTelegram(float distance) {
-  if (WiFi.status() != WL_CONNECTED) return false;
-  HTTPClient http;
-  String msg = "SALINE ALERT: Fluid distance entered alert zone at " + String(distance, 1) + " cm!";
-  String url = "https://api.telegram.org/bot" + String(BOT_TOKEN) + "/sendMessage?chat_id=" + String(CHAT_ID) + "&text=" + msg;
-  http.begin(url);
-  int code = http.GET();
-  http.end();
-  return (code == 200);
-}</code></pre>
-        </div>
-      </div>
-    </section>
-
-    <!-- Contact -->
-    <section class="glass-panel contact-panel" data-tilt>
-      <div class="panel-inner">
-        <div class="section-title" style="justify-content: center;"><i>👨‍💻</i> Direct Contact</div>
-        <p style="color: var(--text-muted); font-size: 0.88rem;">Have questions regarding the Saline Sense architecture?</p>
-        <a href="mailto:mandalnilava4@gmail.com" class="contact-btn">✉️ mandalnilava4@gmail.com</a>
-      </div>
-    </section>
-
-    <footer>
-      Saline Sense • Built by Nilava Mandal & Rehan Ansari
-    </footer>
-
+  <!-- Atom & Electron Cloud -->
+  <div class="atom-bg">
+    <div class="nucleus" title="Click for Energy Boost" onclick="boostOrbits()"></div>
+    <div class="orbit" id="orbit1"><div class="electron"></div></div>
+    <div class="orbit" id="orbit2"><div class="electron"></div></div>
+    <div class="orbit" id="orbit3"><div class="electron"></div></div>
   </div>
 
-  <!-- Syntax Highlighting Script -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-clike.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-cpp.min.js"></script>
+  <!-- Sidebar Navigation -->
+  <div class="sidebar">
+    <div>
+      <div class="brand" onclick="showModal('overview')">🔥 FIRE ROBOT</div>
+      <ul class="nav-links">
+        <li class="active" onclick="showModal('overview')">📊 <span id="nav-overview">System Overview</span></li>
+        <li onclick="showModal('team')">🧩 <span id="nav-team">Team Info</span></li>
+        <li onclick="showModal('servo')">⚙️ <span id="nav-servo">Servo Config</span></li>
+        <li onclick="showModal('components')">📦 <span id="nav-components">All Components</span></li>
+        <li onclick="showModal('projectInfo')">💡 <span id="nav-projectInfo">Project Info</span></li>
+      </ul>
+    </div>
+    <div style="font-size: 12px; color: #94a3b8; margin-top: 15px;" id="sidebar-footer">Project Ver: 3.2 (Max FX)</div>
+  </div>
+
+  <!-- Main Content Area -->
+  <div class="main-content">
+    <div class="header">
+      <div class="header-actions">
+        <button class="lang-btn" onclick="toggleLanguage()">🌐 <span id="lang-label">BN</span></button>
+        <div class="status-badge" id="status-badge" onclick="showModal('status')">● SYSTEM ONLINE</div>
+      </div>
+    </div>
+
+    <!-- Live Telemetry Grid -->
+    <div class="grid-container">
+      <div class="card tilt-card" onclick="showModal('servo')">
+        <h3 id="card1-title">Servo Position</h3>
+        <div class="value">90° <span style="font-size: 14px; color: #38bdf8;" id="card1-sub">(Home)</span></div>
+      </div>
+      <div class="card tilt-card" onclick="showModal('flame')">
+        <h3 id="card2-title">Flame Sensors</h3>
+        <div class="value" style="color: #4ade80;" id="card2-val">Normal</div>
+      </div>
+      <div class="card tilt-card" onclick="showModal('pump')">
+        <h3 id="card3-title">Water Pump</h3>
+        <div class="value" style="color: #f43f5e;" id="card3-val">STANDBY</div>
+      </div>
+    </div>
+
+    <!-- Layout Section -->
+    <div class="dashboard-layout">
+      <div class="specs-corner-card tilt-card" onclick="showModal('components')">
+        <h2 style="font-size: 16px; color: #38bdf8; margin-bottom: 2px;" id="specs-title">Hardware Specs (Click)</h2>
+        <p style="font-size: 12px; color: #94a3b8; margin-bottom: 8px;" id="specs-subtitle">Click component for details.</p>
+        <ul class="tech-list">
+          <li onclick="event.stopPropagation(); showModal('arduino')">Arduino Mega Core <span>➔</span></li>
+          <li onclick="event.stopPropagation(); showModal('flame')">3x Flame Array Sensors <span>➔</span></li>
+          <li onclick="event.stopPropagation(); showModal('servo')">SG90 Servo (90° Sweep) <span>➔</span></li>
+          <li onclick="event.stopPropagation(); showModal('pump')">5V Submersible Pump & Relay <span>➔</span></li>
+          <li onclick="event.stopPropagation(); showModal('dht')">DHT11 Temp & Hum Sensor <span>➔</span></li>
+          <li onclick="event.stopPropagation(); showModal('lcd')">16x2 I2C LCD Display <span>➔</span></li>
+        </ul>
+      </div>
+
+      <!-- Tic-Tac-Toe Game Section -->
+      <div class="game-section-card tilt-card">
+        <h2 style="font-size: 16px; color: #ef4444;" id="game-title">🤖 Tic-Tac-Toe vs Robot</h2>
+        <div class="game-status" id="gameStatus">Your turn (X)</div>
+        <div class="game-board" id="gameBoard">
+          <div class="game-cell" onclick="makeMove(0)"></div>
+          <div class="game-cell" onclick="makeMove(1)"></div>
+          <div class="game-cell" onclick="makeMove(2)"></div>
+          <div class="game-cell" onclick="makeMove(3)"></div>
+          <div class="game-cell" onclick="makeMove(4)"></div>
+          <div class="game-cell" onclick="makeMove(5)"></div>
+          <div class="game-cell" onclick="makeMove(6)"></div>
+          <div class="game-cell" onclick="makeMove(7)"></div>
+          <div class="game-cell" onclick="makeMove(8)"></div>
+        </div>
+        <button class="reset-game-btn" onclick="resetGame()" id="resetGameBtn">Restart Game</button>
+      </div>
+    </div>
+
+    <footer>
+      <p id="footer-text">© 2026 Gourab Saha | Responsive Dashboard Interface</p>
+    </footer>
+  </div>
+
+  <!-- Dynamic Modal Overlay -->
+  <div id="dynamicModal" class="modal-overlay" onclick="if(event.target === this) closeModal();">
+    <div class="modal-content">
+      <span class="close-btn" onclick="closeModal()">&times;</span>
+      <h1 id="modalTitle">TITLE</h1>
+      <div id="modalBody"></div>
+    </div>
+  </div>
 
   <script>
-    // --- 1. Mobile-Optimized Three.js Background ---
-    const isMobile = window.innerWidth <= 768;
-    const canvas = document.getElementById('webgl-canvas');
-    const scene = new THREE.Scene();
-    scene.fog = new THREE.FogExp2(0x03060d, isMobile ? 0.02 : 0.015);
+    /* --- Canvas Logic: Starfield & Comet --- */
+    const canvas = document.getElementById('space-canvas');
+    const ctx = canvas.getContext('2d');
 
-    const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
-    camera.position.set(0, 0, isMobile ? 40 : 35);
+    let width = canvas.width = window.innerWidth;
+    let height = canvas.height = window.innerHeight;
 
-    const renderer = new THREE.WebGLRenderer({ canvas: canvas, alpha: true, antialias: !isMobile });
-    renderer.setSize(window.innerWidth, window.innerHeight);
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, isMobile ? 1.5 : 2));
+    window.addEventListener('resize', () => {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+    });
 
-    const geometries = [
-      new THREE.IcosahedronGeometry(1.6, 0),
-      new THREE.TorusGeometry(1.8, 0.4, 12, 24),
-      new THREE.OctahedronGeometry(1.8, 0),
-      new THREE.TetrahedronGeometry(1.8, 0),
-      new THREE.DodecahedronGeometry(1.4, 0)
-    ];
-
-    const materials = [
-      new THREE.MeshStandardMaterial({ color: 0x38bdf8, wireframe: true, transparent: true, opacity: 0.3 }),
-      new THREE.MeshStandardMaterial({ color: 0x818cf8, wireframe: true, transparent: true, opacity: 0.25 }),
-      new THREE.MeshStandardMaterial({ color: 0x0284c7, wireframe: true, transparent: true, opacity: 0.2 }),
-      new THREE.MeshStandardMaterial({ color: 0x34d399, wireframe: true, transparent: true, opacity: 0.22 }),
-      new THREE.MeshStandardMaterial({ color: 0x6366f1, wireframe: true, transparent: true, opacity: 0.28 })
-    ];
-
-    const meshCount = isMobile ? 35 : 60;
-    const meshes = [];
-
-    for (let i = 0; i < meshCount; i++) {
-      const geom = geometries[i % geometries.length];
-      const mat = materials[i % materials.length];
-      const mesh = new THREE.Mesh(geom, mat);
-
-      mesh.position.x = (Math.random() - 0.5) * (isMobile ? 50 : 80);
-      mesh.position.y = (Math.random() - 0.5) * (isMobile ? 180 : 160); 
-      mesh.position.z = (Math.random() - 0.5) * (isMobile ? 40 : 60);
-
-      mesh.rotation.x = Math.random() * Math.PI;
-      mesh.rotation.y = Math.random() * Math.PI;
-
-      const scale = Math.random() * 0.8 + 0.3;
-      mesh.scale.set(scale, scale, scale);
-
-      scene.add(mesh);
-      meshes.push({
-        mesh: mesh,
-        rotSpeedX: (Math.random() - 0.5) * 0.008,
-        rotSpeedY: (Math.random() - 0.5) * 0.008,
-        initialY: mesh.position.y
+    const stars = [];
+    const numStars = 130;
+    for (let i = 0; i < numStars; i++) {
+      stars.push({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        size: Math.random() * 1.5 + 0.5,
+        speed: Math.random() * 0.5 + 0.2
       });
     }
 
-    const ambientLight = new THREE.AmbientLight(0xffffff, 0.9);
-    scene.add(ambientLight);
-
-    const pointLight = new THREE.PointLight(0x38bdf8, 2.5, 120);
-    pointLight.position.set(15, 25, 25);
-    scene.add(pointLight);
-
-    let scrollY = 0;
-    let targetScrollY = 0;
-
-    window.addEventListener('scroll', () => {
-      targetScrollY = window.scrollY;
-    }, { passive: true });
-
-    let mouseX = 0, mouseY = 0;
-    const handlePointerMove = (e) => {
-      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
-      const clientY = e.touches ? e.touches[0].clientY : e.clientY;
-      mouseX = (clientX / window.innerWidth - 0.5) * 2;
-      mouseY = (clientY / window.innerHeight - 0.5) * 2;
+    let comet = {
+      x: -100,
+      y: Math.random() * height * 0.5,
+      length: 120,
+      speedX: 12,
+      speedY: 4,
+      active: false
     };
 
-    window.addEventListener('mousemove', handlePointerMove, { passive: true });
-    window.addEventListener('touchmove', handlePointerMove, { passive: true });
+    function triggerComet() {
+      if (!comet.active) {
+        comet.x = -100;
+        comet.y = Math.random() * (height * 0.6);
+        comet.active = true;
+      }
+      setTimeout(triggerComet, Math.random() * 4500 + 3500);
+    }
+    triggerComet();
 
-    // --- 2. Interactive 3D Saline Simulation ---
-    const simContainer = document.getElementById('sim-container');
-    const simScene = new THREE.Scene();
-    const simCamera = new THREE.PerspectiveCamera(45, simContainer.clientWidth / simContainer.clientHeight, 0.1, 100);
-    simCamera.position.set(0, 0, 6.2);
+    let mouseX = width / 2;
+    let mouseY = height / 2;
+    window.addEventListener('mousemove', (e) => {
+      mouseX = e.clientX;
+      mouseY = e.clientY;
+    });
 
-    const simRenderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
-    simRenderer.setSize(simContainer.clientWidth, simContainer.clientHeight);
-    simContainer.appendChild(simRenderer.domElement);
+    function animateCanvas() {
+      ctx.clearRect(0, 0, width, height);
 
-    const bottleGroup = new THREE.Group();
-    
-    const bottleGeom = new THREE.CylinderGeometry(0.85, 0.85, 3.2, 32);
-    const bottleMat = new THREE.MeshPhysicalMaterial({ color: 0xffffff, transparent: true, opacity: 0.35, roughness: 0.1, transmission: 0.9, thickness: 1.2 });
-    const bottle = new THREE.Mesh(bottleGeom, bottleMat);
-    bottleGroup.add(bottle);
+      ctx.fillStyle = "#ffffff";
+      const offsetX = (mouseX - width / 2) * 0.02;
+      const offsetY = (mouseY - height / 2) * 0.02;
 
-    const fluidGeom = new THREE.CylinderGeometry(0.78, 0.78, 3.0, 32);
-    const fluidMat = new THREE.MeshStandardMaterial({ color: 0x38bdf8, roughness: 0.2, metalness: 0.1 });
-    const fluid = new THREE.Mesh(fluidGeom, fluidMat);
-    bottleGroup.add(fluid);
+      stars.forEach(star => {
+        star.y += star.speed;
+        if (star.y > height) star.y = 0;
 
-    const sensorGeom = new THREE.BoxGeometry(1.0, 0.35, 0.5);
-    const sensorMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, metalness: 0.8, roughness: 0.2 });
-    const sensor = new THREE.Mesh(sensorGeom, sensorMat);
-    sensor.position.y = 1.85;
-    bottleGroup.add(sensor);
+        ctx.beginPath();
+        ctx.arc(star.x + offsetX, star.y + offsetY, star.size, 0, Math.PI * 2);
+        ctx.fill();
+      });
 
-    simScene.add(bottleGroup);
-    simScene.add(new THREE.AmbientLight(0xffffff, 1.5));
+      if (comet.active) {
+        let grad = ctx.createLinearGradient(comet.x, comet.y, comet.x - comet.length, comet.y - (comet.length * 0.33));
+        grad.addColorStop(0, "rgba(56, 189, 248, 1)");
+        grad.addColorStop(1, "rgba(56, 189, 248, 0)");
 
-    const simLight = new THREE.PointLight(0x38bdf8, 3, 10);
-    simLight.position.set(2, 4, 3);
-    simScene.add(simLight);
+        ctx.strokeStyle = grad;
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(comet.x, comet.y);
+        ctx.lineTo(comet.x - comet.length, comet.y - (comet.length * 0.33));
+        ctx.stroke();
 
-    const distanceRange = document.getElementById('distanceRange');
-    const distanceVal = document.getElementById('distanceVal');
-    const simStatusBadge = document.getElementById('simStatusBadge');
+        comet.x += comet.speedX;
+        comet.y += comet.speedY;
 
-    function updateSimulation(dist) {
-      distanceVal.innerText = dist.toFixed(1) + " cm";
+        if (comet.x > width + 200 || comet.y > height + 200) {
+          comet.active = false;
+        }
+      }
+
+      requestAnimationFrame(animateCanvas);
+    }
+    animateCanvas();
+
+    /* --- 3D Tilt Effect & Click Particle Explosion --- */
+    document.querySelectorAll('.tilt-card').forEach(card => {
+      card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        const xc = rect.width / 2;
+        const yc = rect.height / 2;
+        const dx = (x - xc) / 12;
+        const dy = (yc - y) / 12;
+        card.style.transform = `perspective(800px) rotateX(${dy}deg) rotateY(${dx}deg) scale(1.02)`;
+      });
+
+      card.addEventListener('mouseleave', () => {
+        card.style.transform = 'perspective(800px) rotateX(0deg) rotateY(0deg) scale(1)';
+      });
+
+      card.addEventListener('click', (e) => {
+        const rect = card.getBoundingClientRect();
+        const clickX = e.clientX;
+        const clickY = e.clientY;
+        
+        for (let i = 0; i < 10; i++) {
+          const p = document.createElement('div');
+          p.className = 'click-particle';
+          p.style.left = clickX + 'px';
+          p.style.top = clickY + 'px';
+          
+          const angle = Math.random() * Math.PI * 2;
+          const dist = Math.random() * 70 + 20;
+          const dx = Math.cos(angle) * dist + 'px';
+          const dy = Math.sin(angle) * dist + 'px';
+          p.style.setProperty('--dx', dx);
+          p.style.setProperty('--dy', dy);
+          
+          document.body.appendChild(p);
+          setTimeout(() => p.remove(), 700);
+        }
+      });
+    });
+
+    /* --- Electron Boost on Click --- */
+    function boostOrbits() {
+      const o1 = document.getElementById('orbit1');
+      const o2 = document.getElementById('orbit2');
+      const o3 = document.getElementById('orbit3');
+
+      o1.style.animationDuration = '2.5s';
+      o2.style.animationDuration = '3.5s';
+      o3.style.animationDuration = '4.5s';
+
+      setTimeout(() => {
+        o1.style.animationDuration = '10s';
+        o2.style.animationDuration = '14s';
+        o3.style.animationDuration = '18s';
+      }, 4000);
+    }
+
+    /* --- Translation & Dashboard Logic --- */
+    let currentLang = 'en';
+
+    const translations = {
+      en: {
+        navOverview: "System Overview",
+        navTeam: "Team Info",
+        navServo: "Servo Config",
+        navComponents: "All Components",
+        navProjectInfo: "Project Info",
+        langLabel: "BN",
+        statusBadge: "● SYSTEM ONLINE",
+        card1Title: "Servo Position",
+        card1Sub: "(Home)",
+        card2Title: "Flame Sensors",
+        card2Val: "Normal",
+        card3Title: "Water Pump",
+        card3Val: "STANDBY",
+        specsTitle: "Hardware Specs (Click)",
+        specsSubtitle: "Click component for details.",
+        gameTitle: "🤖 Tic-Tac-Toe vs Robot",
+        gameStatusTurn: "Your turn (X)",
+        resetGameBtn: "Restart Game",
+        footerText: "© 2026 Gourab Saha | Responsive Dashboard Interface"
+      },
+      bn: {
+        navOverview: "সিস্টেম ওভারভিউ",
+        navTeam: "টিম তথ্য",
+        navServo: "সার্ভো কনফিগারেশন",
+        navComponents: "সব উপাদানসমূহ",
+        navProjectInfo: "প্রজেক্ট ইনফো",
+        langLabel: "EN",
+        statusBadge: "● সিস্টেম অনলাইন",
+        card1Title: "সার্ভো পজিশন",
+        card1Sub: "(হোম)",
+        card2Title: "ফ্লেম সেন্সর",
+        card2Val: "স্বাভাবিক",
+        card3Title: "ওয়াটার পাম্প",
+        card3Val: "স্ট্যান্ডবাই",
+        specsTitle: "হার্ডওয়্যার স্পেক্স (ক্লিক করুন)",
+        specsSubtitle: "বিস্তারিত জানতে উপাদানে ক্লিক করুন।",
+        gameTitle: "🤖 রোবটের সাথে টিক-ট্যাক-টো",
+        gameStatusTurn: "আপনার পালা (X)",
+        resetGameBtn: "গেম পুনর্রারম্ভ",
+        footerText: "© ২০২৬ গৌরব সাহা | রেসপন্সিভ ড্যাশবোর্ড ইন্টারফেস"
+      }
+    };
+
+    function toggleLanguage() {
+      currentLang = currentLang === 'en' ? 'bn' : 'en';
+      const t = translations[currentLang];
+
+      document.getElementById('nav-overview').innerText = t.navOverview;
+      document.getElementById('nav-team').innerText = t.navTeam;
+      document.getElementById('nav-servo').innerText = t.navServo;
+      document.getElementById('nav-components').innerText = t.navComponents;
+      document.getElementById('nav-projectInfo').innerText = t.navProjectInfo;
+      document.getElementById('lang-label').innerText = t.langLabel;
+      document.getElementById('status-badge').innerText = t.statusBadge;
+      document.getElementById('card1-title').innerText = t.card1Title;
+      document.getElementById('card1-sub').innerText = t.card1Sub;
+      document.getElementById('card2-title').innerText = t.card2Title;
+      document.getElementById('card2-val').innerText = t.card2Val;
+      document.getElementById('card3-title').innerText = t.card3Title;
+      document.getElementById('card3-val').innerText = t.card3Val;
+      document.getElementById('specs-title').innerText = t.specsTitle;
+      document.getElementById('specs-subtitle').innerText = t.specsSubtitle;
+      document.getElementById('game-title').innerText = t.gameTitle;
+      document.getElementById('resetGameBtn').innerText = t.resetGameBtn;
+      document.getElementById('footer-text').innerText = t.footerText;
       
-      let fillFactor = Math.max(0.05, Math.min(1.0, (25 - dist) / 23));
-      fluid.scale.y = fillFactor;
-      fluid.position.y = -1.5 + (3.0 * fillFactor) / 2;
-
-      if (dist >= 10.0 && dist <= 25.0) {
-        simStatusBadge.className = "sim-status-badge status-alert";
-        simStatusBadge.innerText = "🚨 ALERT ZONE ACTIVE (10-25cm)!";
-        fluidMat.color.setHex(0xf87171);
-      } else if (dist > 25.0) {
-        simStatusBadge.className = "sim-status-badge status-alert";
-        simStatusBadge.innerText = "❌ EXCEEDED 25CM LIMIT";
-        fluidMat.color.setHex(0xef4444);
-      } else {
-        simStatusBadge.className = "sim-status-badge status-normal";
-        simStatusBadge.innerText = "✅ System Normal (< 10cm)";
-        fluidMat.color.setHex(0x38bdf8);
+      if(!gameActive && board.every(cell => cell === '')) {
+        document.getElementById('gameStatus').innerText = t.gameStatusTurn;
       }
     }
 
-    distanceRange.addEventListener('input', (e) => {
-      updateSimulation(parseFloat(e.target.value));
-    });
+    /* --- Tic-Tac-Toe Game Logic --- */
+    let board = ['', '', '', '', '', '', '', '', ''];
+    let gameActive = true;
+    const human = 'X';
+    const robot = 'O';
 
-    updateSimulation(12);
+    function makeMove(index) {
+      if (board[index] === '' && gameActive) {
+        board[index] = human;
+        updateBoardUI();
+        
+        if (checkWin(human)) {
+          document.getElementById('gameStatus').innerText = currentLang === 'en' ? "You Win! 🎉" : "আপনি জিতেছেন! 🎉";
+          gameActive = false;
+          return;
+        }
+        if (board.every(cell => cell !== '')) {
+          document.getElementById('gameStatus').innerText = currentLang === 'en' ? "It's a Draw! 🤝" : "ড্র হয়েছে! 🤝";
+          gameActive = false;
+          return;
+        }
 
-    function animate() {
-      requestAnimationFrame(animate);
+        document.getElementById('gameStatus').innerText = currentLang === 'en' ? "Robot is thinking... 🤖" : "রোবট চিন্তা করছে... 🤖";
+        gameActive = false;
 
-      scrollY += (targetScrollY - scrollY) * 0.08;
-      meshes.forEach((item, index) => {
-        item.mesh.rotation.x += item.rotSpeedX;
-        item.mesh.rotation.y += item.rotSpeedY;
-        item.mesh.position.y = item.initialY + (scrollY * 0.03) * ((index % 3) + 1) * 0.5;
-      });
-
-      camera.position.y = -scrollY * (isMobile ? 0.038 : 0.045);
-      camera.position.x += (mouseX * (isMobile ? 2 : 4) - camera.position.x) * 0.05;
-
-      bottleGroup.rotation.y += 0.005;
-
-      renderer.render(scene, camera);
-      simRenderer.render(simScene, simCamera);
-    }
-    animate();
-
-    window.addEventListener('resize', () => {
-      camera.aspect = window.innerWidth / window.innerHeight;
-      camera.updateProjectionMatrix();
-      renderer.setSize(window.innerWidth, window.innerHeight);
-
-      simCamera.aspect = simContainer.clientWidth / simContainer.clientHeight;
-      simCamera.updateProjectionMatrix();
-      simRenderer.setSize(simContainer.clientWidth, simContainer.clientHeight);
-    });
-
-    if (!isMobile) {
-      const cards = document.querySelectorAll('[data-tilt]');
-      cards.forEach(card => {
-        card.addEventListener('mousemove', (e) => {
-          const rect = card.getBoundingClientRect();
-          const x = e.clientX - rect.left;
-          const y = e.clientY - rect.top;
-          const rotateX = ((y - rect.height / 2) / (rect.height / 2)) * -4;
-          const rotateY = ((x - rect.width / 2) / (rect.width / 2)) * 4;
-          card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.01, 1.01, 1.01)`;
-        });
-        card.addEventListener('mouseleave', () => {
-          card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)';
-        });
-      });
+        setTimeout(() => { robotMove(); }, 300);
+      }
     }
 
-    function copyCode() {
-      const code = document.getElementById('code-block').innerText;
-      navigator.clipboard.writeText(code).then(() => {
-        const btn = document.querySelector('.btn-copy');
-        btn.innerText = 'Copied!';
-        setTimeout(() => { btn.innerText = 'Copy Code'; }, 2000);
+    function robotMove() {
+      if (!gameActive) {
+        let emptyCells = board.map((val, idx) => val === '' ? idx : null).filter(val => val !== null);
+        if (emptyCells.length > 0) {
+          let randomIndex = emptyCells[Math.floor(Math.random() * emptyCells.length)];
+          board[randomIndex] = robot;
+          updateBoardUI();
+
+          if (checkWin(robot)) {
+            document.getElementById('gameStatus').innerText = currentLang === 'en' ? "Robot Wins! 🤖" : "রোবট জিতেছে! 🤖";
+            gameActive = false;
+            return;
+          }
+          if (board.every(cell => cell !== '')) {
+            document.getElementById('gameStatus').innerText = currentLang === 'en' ? "It's a Draw! 🤝" : "ড্র হয়েছে! 🤝";
+            gameActive = false;
+            return;
+          }
+          
+          gameActive = true;
+          document.getElementById('gameStatus').innerText = currentLang === 'en' ? "Your turn (X)" : "আপনার পালা (X)";
+        }
+      }
+    }
+
+    function checkWin(player) {
+      const winCombos = [
+        [0, 1, 2], [3, 4, 5], [6, 7, 8],
+        [0, 3, 6], [1, 4, 7], [2, 5, 8],
+        [0, 4, 8], [2, 4, 6]
+      ];
+      return winCombos.some(combo => combo.every(index => board[index] === player));
+    }
+
+    function updateBoardUI() {
+      const cells = document.querySelectorAll('.game-cell');
+      cells.forEach((cell, index) => {
+        cell.innerText = board[index];
+        cell.style.color = board[index] === 'X' ? '#38bdf8' : '#ef4444';
       });
     }
+
+    function resetGame() {
+      board = ['', '', '', '', '', '', '', '', ''];
+      gameActive = true;
+      updateBoardUI();
+      document.getElementById('gameStatus').innerText = currentLang === 'en' ? "Your turn (X)" : "আপনার পালা (X)";
+    }
+
+    /* --- Modal Management --- */
+    function showModal(type) {
+      const modal = document.getElementById('dynamicModal');
+      const title = document.getElementById('modalTitle');
+      const body = document.getElementById('modalBody');
+
+      modal.style.setProperty('display', 'flex', 'important');
+
+      if (type === 'overview') {
+        title.innerHTML = currentLang === 'en' ? "SYSTEM OVERVIEW" : "সিস্টেম ওভারভিউ";
+        body.innerHTML = `<div class="modal-body-text">${currentLang === 'en' ? 'The Fire Fighter Robot uses an advanced multi-sensor array to detect hazards autonomously and execute fire suppression procedures instantly.' : 'ফায়ার ফাইটার রোবটটি স্বয়ংক্রিয়ভাবে বিপদ সনাক্তকরণ এবং তাৎক্ষণিক অগ্নি নির্বাপণ কার্যক্রম পরিচালনার জন্য একটি উন্নত মাল্টি-সেন্সর অ্যারে ব্যবহার করে।'}</div>`;
+      }
+      else if (type === 'status') {
+        title.innerHTML = currentLang === 'en' ? "SYSTEM STATUS" : "সিস্টেম স্ট্যাটাস";
+        body.innerHTML = `<div class="modal-body-text">${currentLang === 'en' ? 'Status: ONLINE. All hardware components, power modules, and sensors are currently operating at optimal efficiency.' : 'স্ট্যাটাস: অনলাইন। সমস্ত হার্ডওয়্যার উপাদান, পাওয়ার মডিউল এবং সেন্সর বর্তমানে চমৎকার কার্যক্ষমতায় রয়েছে।'}</div>`;
+      }
+      else if (type === 'team') {
+        title.innerHTML = "MADE BY GOURAB'S TEAM";
+        body.innerHTML = `
+          <div class="team-member"> Gourab Saha <span>{Leader}</span></div>
+          <div class="team-member"> Abhay Haldar</div>
+          <div class="team-member"> Anish Nath</div>
+        `;
+      } 
+      else if (type === 'servo') {
+        title.innerHTML = currentLang === 'en' ? "SERVO MOTOR CONFIG" : "সার্ভো মোটর কনফিগারেশন";
+        body.innerHTML = currentLang === 'en' ? `
+          <div class="modal-body-text">
+            <p><strong>First / Default Position:</strong> 90° Angle (Center alignment)</p>
+            <p style="margin-top: 10px;"><strong>Sweeping Range:</strong> 40° to 140° back and forth</p>
+            <p style="margin-top: 10px;"><strong>Function:</strong> Upon flame detection, the pump triggers and the servo sweeps the water nozzle within 40° to 140° for wide area fire suppression.</p>
+          </div>
+        ` : `
+          <div class="modal-body-text">
+            <p><strong>প্রথম / ডিফোল্ট অবস্থান:</strong> ৯০° কোণ (মাঝামাঝি অ্যালাইনমেন্ট)</p>
+            <p style="margin-top: 10px;"><strong>সুইপিং রেঞ্জ:</strong> ৪০° থেকে ১৪০° ব্যাক-অ্যান্ড-ফোর্থ</p>
+            <p style="margin-top: 10px;"><strong>কাজ:</strong> আগুন সনাক্ত হওয়ার সাথে সাথে পাম্প চালু হবে এবং ৯০° ডিফোল্ট পজিশনে থাকা সার্ভোটি ৪০° থেকে ১৪০° রেঞ্জে পানি ছিটিয়ে ফায়ার স্প্রে সম্পাদন করবে।</p>
+          </div>
+        `;
+      } 
+      else if (type === 'arduino') {
+        title.innerHTML = "ARDUINO MEGA / UNO";
+        body.innerHTML = `<div class="modal-body-text">${currentLang === 'en' ? 'Central processing unit processing sensor inputs to control BO motors, water pump, and servo angles.' : 'এটি পুরো সিস্টেমের মেইন কন্ট্রোলার। এটি সেন্সরের ইনপুট প্রসেস করে চাকা, পাম্প এবং সার্ভো মোটর নিয়ন্ত্রণ করে।'}</div>`;
+      } 
+      else if (type === 'flame') {
+        title.innerHTML = "FLAME SENSORS";
+        body.innerHTML = `<div class="modal-body-text">${currentLang === 'en' ? '3 IR Flame Sensors positioned Left, Center, and Right for 180° hazard detection.' : 'লেফট, ফ্রন্ট এবং রাইট ৩টি পজিশনে সেন্সর বসানো রয়েছে যা ইনফ্রারেড আলোর মাধ্যমে তাৎক্ষণিক আগুন সনাক্ত করতে পারে।'}</div>`;
+      } 
+      else if (type === 'pump') {
+        title.innerHTML = "WATER PUMP & RELAY";
+        body.innerHTML = `<div class="modal-body-text">${currentLang === 'en' ? '5V Submersible mini pump toggled instantly via a 5V single-channel Relay module upon fire trigger.' : '৫ ভোল্ট ওয়াটার পাম্পটি রিলে মডিউলের সাথে যুক্ত। আগুন সামনে এলে ডিজিটাল সিগন্যালে সাথে সাথেই সক্রিয় হয়ে পানি স্প্রে করে।'}</div>`;
+      } 
+      else if (type === 'dht') {
+        title.innerHTML = "DHT11 SENSOR";
+        body.innerHTML = `<div class="modal-body-text">${currentLang === 'en' ? 'Measures real-time ambient room temperature and relative humidity for telemetry display.' : 'পরিবেশের বর্তমান তাপমাত্রা ও আর্দ্রতা পরিমাপ করে ডিসপ্লেতে আপডেট দেয়।'}</div>`;
+      } 
+      else if (type === 'lcd') {
+        title.innerHTML = "16x2 I2C LCD DISPLAY";
+        body.innerHTML = `<div class="modal-body-text">${currentLang === 'en' ? 'Provides visual telemetry, boot-up animations, and system status alerts.' : 'কাস্টম স্টার্টআপ অ্যানিমেশন এবং রোবটের লাইভ স্ট্যাটাস রিয়েল-টাইমে প্রদর্শন করে।'}</div>`;
+      } 
+      else if (type === 'components') {
+        title.innerHTML = currentLang === 'en' ? "ALL COMPONENTS LIST" : "সব উপাদানসমূহের তালিকা";
+        body.innerHTML = `
+          <div class="modal-body-text">
+            <ul style="padding-left: 20px;">
+              <li>Arduino Mega / Uno Core</li>
+              <li>3x Flame Sensor Array Module</li>
+              <li>SG90 Servo Motor</li>
+              <li>5V Mini Submersible Pump & Relay</li>
+              <li>DHT11 Temperature Sensor</li>
+              <li>16x2 I2C Display & L298N Motor Driver</li>
+            </ul>
+          </div>
+        `;
+      }
+      else if (type === 'projectInfo') {
+        title.innerHTML = currentLang === 'en' ? "COMPLETE PROJECT INFO" : "সম্পূর্ণ প্রজেক্ট তথ্য";
+        body.innerHTML = currentLang === 'en' ? `
+          <div class="modal-body-text">
+            <p><strong>Project Name:</strong> Autonomous Fire Fighter Robot</p>
+            <p style="margin-top: 8px;"><strong>Lead Developer:</strong> Gourab Saha</p>
+            <p style="margin-top: 8px;"><strong>Objective:</strong> To build an automated rescue robot capable of detecting fire sources independently in hazardous environments and extinguishing them using water spray systems without human risk.</p>
+            <p style="margin-top: 8px;"><strong>Power Supply:</strong> 12V Li-ion Battery pack regulated down via LM2596 / 7805 for logic circuits and independent relay switching for motors and pumps.</p>
+          </div>
+        ` : `
+          <div class="modal-body-text">
+            <p><strong>প্রজেক্টের নাম:</strong> অটোনমাস ফায়ার ফাইটার রোবট</p>
+            <p style="margin-top: 8px;"><strong>প্রধান ডেভেলপার:</strong> গৌরব সাহা (Gourab Saha)</p>
+            <p style="margin-top: 8px;"><strong>উদ্দেশ্য:</strong> ঝুঁকিপূর্ণ পরিবেশে মানুষের জীবন বিপন্ন না করে স্বয়ংক্রিয়ভাবে আগুন খুঁজে বের করা এবং তাৎক্ষণিকভাবে পানি ছিটিয়ে তা নিভিয়ে ফেলা।</p>
+            <p style="margin-top: 8px;"><strong>পাওয়ার সাপ্লাই:</strong> ১২ভি লিথিয়াম-আয়ন ব্যাটারি প্যাক যা লজিক সার্কিট এবং মোটর/পাম্পের জন্য সুরক্ষিতভাবে নিয়ন্ত্রিত।</p>
+          </div>
+        `;
+      }
+    }
+
+    function closeModal() {
+      document.getElementById('dynamicModal').style.setProperty('display', 'none', 'important');
+    }
+
+    window.addEventListener('DOMContentLoaded', closeModal);
   </script>
 </body>
 </html>
-gemini-code-1787818683843.html
