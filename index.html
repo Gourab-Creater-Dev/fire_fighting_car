@@ -1312,6 +1312,52 @@ footer {
     overflow-y: auto;
 }
 
+/* Component Photo Gallery Grid Styles */
+.photo-grid-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 12px;
+    margin-top: 15px;
+}
+
+.photo-card {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 8px;
+    text-align: center;
+    cursor: pointer;
+    transition: 0.3s;
+    text-decoration: none;
+    display: block;
+}
+
+.photo-card:hover {
+    border-color: var(--cyan);
+    background: rgba(56, 189, 248, 0.06);
+    transform: translateY(-3px);
+}
+
+.photo-thumb {
+    width: 100%;
+    height: 90px;
+    border-radius: 6px;
+    background-size: cover;
+    background-position: center;
+    background-color: #0b1325;
+    margin-bottom: 8px;
+    display: grid;
+    place-items: center;
+    color: #64748b;
+    font-size: 24px;
+}
+
+.photo-title {
+    color: var(--text);
+    font-size: 10px;
+    font-weight: 600;
+}
+
 
 /* =========================================================
    CLICK PARTICLES
@@ -1526,13 +1572,13 @@ footer {
 
             </li>
 
-            <!-- Quick Notes -->
-            <li onclick="showModal('quickNotes')">
+            <!-- Component Photo -->
+            <li onclick="showModal('componentPhoto')">
 
-                <span class="nav-icon">📝</span>
+                <span class="nav-icon">🖼️</span>
 
-                <span id="nav-quickNotes">
-                    Quick Notes
+                <span id="nav-componentPhoto">
+                    Component Photo
                 </span>
 
             </li>
@@ -1852,7 +1898,7 @@ footer {
         </div>
 
 
-        <!-- SYSTEM STATUS -->
+        <!-- STATUS PANEL -->
 
         <div class="panel status-panel">
 
@@ -2448,7 +2494,7 @@ const translations = {
         navComponents: "All Components",
         navProjectInfo: "Project Info",
         navArduinoCode: "Arduino Code",
-        navQuickNotes: "Quick Notes",
+        navComponentPhoto: "Component Photo",
         langLabel: "BN",
         statusBadge: "SYSTEM ONLINE",
         card1Title: "Servo Position",
@@ -2468,7 +2514,7 @@ const translations = {
         navComponents: "সব উপাদান",
         navProjectInfo: "প্রজেক্ট ইনফো",
         navArduinoCode: "আর্ডুইনো কোড",
-        navQuickNotes: "কুইক নোটস",
+        navComponentPhoto: "কম্পোনেন্ট ছবি",
         langLabel: "EN",
         statusBadge: "সিস্টেম অনলাইন",
         card1Title: "সার্ভো পজিশন",
@@ -2493,7 +2539,7 @@ function toggleLanguage() {
     document.getElementById("nav-components").textContent = t.navComponents;
     document.getElementById("nav-projectInfo").textContent = t.navProjectInfo;
     document.getElementById("nav-arduinoCode").textContent = t.navArduinoCode;
-    document.getElementById("nav-quickNotes").textContent = t.navQuickNotes;
+    document.getElementById("nav-componentPhoto").textContent = t.navComponentPhoto;
     document.getElementById("lang-label").textContent = t.langLabel;
     document.getElementById("status-badge").textContent = t.statusBadge;
     document.getElementById("card1-title").textContent = t.card1Title;
@@ -2913,15 +2959,51 @@ void stopPump() {
   digitalWrite(pumpRelay, HIGH); 
 }</div>`;
     }
-    else if (type === "quickNotes") {
-        title.innerHTML = currentLang === "en" ? "QUICK NOTES" : "কুইক নোটস";
-        body.innerHTML = currentLang === "en" ? `<div class="modal-body-text">
-            <p><strong>Note 1:</strong> Ensure battery levels are checked before running autonomous fire drills.</p>
-            <p style="margin-top:10px;"><strong>Note 2:</strong> Keep water pump prime checked to avoid dry-run damage.</p>
-           </div>` : `<div class="modal-body-text">
-            <p><strong>নোট ১:</strong> রোবট চালুর পূর্বে ব্যাটারি লেভেল চেক করে নিন।</p>
-            <p style="margin-top:10px;"><strong>নোট ২:</strong> ওয়াটার পাম্প ড্রাই-রান (Dry-run) থেকে সুরক্ষিত রাখুন।</p>
-           </div>`;
+    else if (type === "componentPhoto") {
+        title.innerHTML = currentLang === "en" ? "COMPONENT PHOTOS & HARDWARE" : "কম্পোনেন্ট ছবি ও হার্ডওয়্যার";
+        body.innerHTML = `
+            <div class="modal-body-text">
+                <p><strong>Robot Hardware & Product Snapshots:</strong> Click any component card below to view the official photo directly.</p>
+                <div class="photo-grid-container">
+                    <a href="https://drive.google.com/file/d/1GlgLey0LyhIrpIzeOrX2doWpV0myJqFk/view?usp=drivesdk" target="_blank" class="photo-card">
+                        <div class="photo-thumb">🔥</div>
+                        <div class="photo-title">Sensor Array</div>
+                    </a>
+                    <a href="https://drive.google.com/file/d/1a_fBnxYeJT-B7QW_d_8t_nGMpskIvpz4/view?usp=drivesdk" target="_blank" class="photo-card">
+                        <div class="photo-thumb">🧠</div>
+                        <div class="photo-title">Circuit Layout</div>
+                    </a>
+                    <a href="https://drive.google.com/file/d/1961DYz_aDTTcUllaimv-i0m7OHYjaxz6/view?usp=drivesdk" target="_blank" class="photo-card">
+                        <div class="photo-thumb">⚡</div>
+                        <div class="photo-title">Motor Driver</div>
+                    </a>
+                    <a href="https://drive.google.com/file/d/1iDB2Mzq-GnCti9U3--eXyN2x6fwNnvLN/view?usp=drivesdk" target="_blank" class="photo-card">
+                        <div class="photo-thumb">⚙️</div>
+                        <div class="photo-title">Chassis Assembly</div>
+                    </a>
+                    <a href="https://drive.google.com/file/d/1TqMb2IDZMbtPGLUxGS7mK2RuCKkBaoc8/view?usp=drivesdk" target="_blank" class="photo-card">
+                        <div class="photo-thumb">🔌</div>
+                        <div class="photo-title">Wiring Harness</div>
+                    </a>
+                    <a href="https://drive.google.com/file/d/1XKkZZKhkEeVMOilZcrlsCWcub938oyLe/view?usp=drivesdk" target="_blank" class="photo-card">
+                        <div class="photo-thumb">📡</div>
+                        <div class="photo-title">Ultrasonic Radar</div>
+                    </a>
+                    <a href="https://drive.google.com/file/d/1VfZgCOadqi6COL3QpLg4CshmF9XBkv24/view?usp=drivesdk" target="_blank" class="photo-card">
+                        <div class="photo-thumb">💧</div>
+                        <div class="photo-title">Water Nozzle</div>
+                    </a>
+                    <a href="https://drive.google.com/file/d/1UJwZ9C1xP8R5syle-6L0sk5q_XYwvf2h/view?usp=drivesdk" target="_blank" class="photo-card">
+                        <div class="photo-thumb">🔋</div>
+                        <div class="photo-title">Power Module</div>
+                    </a>
+                    <a href="https://drive.google.com/file/d/1CDTu4Nl0jMuLNqXvPPCp59QlGMHaFkxj/view?usp=drivesdk" target="_blank" class="photo-card" style="border-color:var(--red);">
+                        <div class="photo-thumb" style="color:var(--red);">⭐</div>
+                        <div class="photo-title" style="color:var(--red);">Product Photo</div>
+                    </a>
+                </div>
+            </div>
+        `;
     }
 }
 
